@@ -174,12 +174,18 @@ def load_xml(xml_path: str) -> Library:
     path = Path(xml_path).expanduser()
     if path.suffix.lower() != ".xml":
         raise LibraryError("Only .xml rekordbox exports are accepted.")
+    resolved = path.resolve()
+    lowered = [p.lower() for p in resolved.parts]
+    if "pioneer" in lowered or resolved.name.lower().startswith("masterplaylists"):
+        raise LibraryError(
+            "Application support folders and rekordbox's internal playlist files are refused. "
+            "Use a file made with File > Export Collection in xml format.")
     if not path.is_file():
         raise LibraryError(f"No such file: {path}")
     if path.stat().st_size > MAX_XML_BYTES:
         raise LibraryError("File is larger than the 500 MB limit.")
     data = path.read_bytes()
-    if b"<!doctype" in data[:65536].lower() or b"<!entity" in data[:65536].lower():
+    if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
         raise LibraryError("XML with a DOCTYPE or entity declaration is refused.")
     try:
         root = ET.fromstring(data)
