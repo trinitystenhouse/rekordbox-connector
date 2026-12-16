@@ -1,0 +1,111 @@
+# rekordbox-xml-mcp
+
+A local MCP server that lets Claude, or any MCP client, work with a rekordbox library through rekordbox's documented XML format and nothing else.
+
+**Not affiliated with, endorsed by or supported by AlphaTheta or Pioneer DJ.** rekordbox is a trademark of its owner. This is an independent tool that reads and writes the public XML export and import format.
+
+## What it does
+
+Tools:
+
+| Tool | Kind | What it does |
+|---|---|---|
+| `load_library(xml_path)` | read only | Parses an XML export and caches it in memory. Returns counts. |
+| `library_summary` | read only | Track count, BPM and key fill, genres, formats, star ratings, playlist count. |
+| `search_tracks` | read only | Filter by text, artist, genre, BPM range, key (Camelot or musical) and minimum stars. |
+| `get_track` | read only | Every field of one track, plus how many cues it has (counted, never exposed or changed). |
+| `list_playlists`, `get_playlist` | read only | The folder tree, and one playlist's tracks in order. |
+| `compatible_tracks` | read only | Same key, Camelot neighbour (plus or minus 1) or relative, within a BPM tolerance. |
+| `health_check` | read only | Missing files (a path check, audio is never opened), duplicates, missing BPM or key, low bitrate. |
+| `suggest_set` | read only | A deterministic greedy set from phases, with a reason for each transition and hard cuts marked. |
+| `write_playlist_xml` | writes a new file | Writes a new import XML with a playlist and the tracks it uses. Never overwrites. |
+
+## Hard limits
+
+- It never opens, decrypts or writes rekordbox's encrypted database, its internal playlist files, analysis files or anything in the application support folder. No database library is a dependency. A test fails the build if the source mentions any of them.
+- It reads only the XML file you point it at, and never modifies it.
+- It writes only new XML files, into an output folder you configure. Files are created exclusively, so nothing is overwritten. It never touches audio files and refuses to write under `/Volumes` (removable drives).
+- Generated import XML contains the playlist plus the `COLLECTION` entries it references, with **no `POSITION_MARK` and no `TEMPO` elements**, so an import carries no cues or beat grids.
+- No network access and no telemetry. Everything stays on your machine.
+
+### Unverified: cues on import
+
+Whether rekordbox leaves your existing cues and beat grids alone when it imports a track that has none in the XML is **unverified**. The design avoids sending any, but please **test on a backup of your library first** (File > Library > Backup Library) and check a track you have cued.
+
+## Install
+
+Needs Python 3.11 or later.
+
+```
+git clone <this repository> rekordbox-xml-mcp
+cd rekordbox-xml-mcp
+python3 -m venv .venv
+.venv/bin/pip install -e .
+```
+
+(`uvx --from /path/to/rekordbox-xml-mcp rekordbox-xml-mcp` also works if you use uv.)
+
+### Claude Desktop
+
+Edit the Claude Desktop config file (Settings > Developer > Edit Config) and add:
+
+```json
+{
+  "mcpServers": {
+    "rekordbox-xml": {
+      "command": "/path/to/rekordbox-xml-mcp/.venv/bin/rekordbox-xml-mcp",
+      "env": { "REKORDBOX_XML_MCP_OUTPUT_DIR": "/path/to/a/folder/for/new/xml/files" }
+    }
+  }
+}
+```
+
+Restart Claude Desktop.
+
+### Claude Code
+
+```
+claude mcp add rekordbox-xml \
+  --env REKORDBOX_XML_MCP_OUTPUT_DIR=/path/to/a/folder/for/new/xml/files \
+  -- /path/to/rekordbox-xml-mcp/.venv/bin/rekordbox-xml-mcp
+```
+
+When `REKORDBOX_XML_MCP_OUTPUT_DIR` is set, any `output_dir` the client passes must sit inside it.
+
+## Using it with rekordbox
+
+**Export.** In rekordbox choose File > Export Collection in xml format and save the file somewhere you can reach. Ask Claude to `load_library` with that path. Re-export whenever your library changes, because the connector reads a snapshot.
+
+**Import.** After `write_playlist_xml` returns a path:
+
+1. Back up your library first.
+2. One time: Preferences > View > Layout, tick "rekordbox xml".
+3. One time: Preferences > Advanced > Database, set "Imported Library" under the rekordbox xml heading to the new file.
+4. In the browser tree open the "rekordbox xml" node and reload it if it was already open. Your playlists appear under it.
+5. Right-click a playlist (or a folder, not the root) and choose Import Playlist, then check the track count.
+6. To re-import a changed playlist, delete the old copy in rekordbox first.
+
+The format follows the "rekordbox xml format list" published by the rekordbox developer support page.
+
+## Privacy
+
+Local only. The server speaks to its client over standard input and output, makes no network requests and sends no telemetry. The loaded library lives in memory until the process ends. Track names and paths you load will be visible to the AI client you connect, so use a client you trust with your library.
+
+## Development
+
+```
+python3 -m venv .venv
+.venv/bin/pip install -e ".[test]"
+.venv/bin/pytest
+.venv/bin/python scripts/check_server.py   # starts the server and lists its tools
+```
+
+Tests use a synthetic library (made-up artists and paths) generated by `tests/make_fixture.py`.
+
+## Out of scope for v1
+
+Writing cues or beat grids, live control of rekordbox, OneLibrary, and any hosted version.
+
+## Licence
+
+MIT. See `LICENSE`.
