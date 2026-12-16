@@ -55,6 +55,9 @@ def resolve_output_dir(output_dir: str | None) -> Path:
     return target
 
 
+_BAD_XML_CHARS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
 def _slug(text: str) -> str:
     s = re.sub(r"[^A-Za-z0-9]+", "_", text).strip("_")
     return (s or "playlist")[:60]
@@ -65,6 +68,9 @@ def write_playlist_xml(lib: Library, name: str, track_ids: list[str],
     name = (name or "").strip()
     if not name:
         raise WriteRefused("Playlist name is required.")
+    folder_name = (folder or "").strip()
+    if _BAD_XML_CHARS.search(name) or _BAD_XML_CHARS.search(folder_name):
+        raise WriteRefused("Names may not contain control characters.")
     ids = [str(t) for t in track_ids]
     if not ids:
         raise WriteRefused("At least one track id is required.")
@@ -114,7 +120,10 @@ def write_playlist_xml(lib: Library, name: str, track_ids: list[str],
     if path is None:
         raise WriteRefused("Could not find a free file name.")
 
-    problem = _verify(path, ids)
+    try:
+        problem = _verify(path, ids)
+    except Exception as exc:  # never leave an unreadable file behind
+        problem = f"output did not re-parse ({exc})"
     if problem:
         path.unlink()  # remove only the file this call just created
         raise WriteRefused(f"Self-check failed, file removed: {problem}")
