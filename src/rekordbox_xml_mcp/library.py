@@ -11,7 +11,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote
 
 from .keys import camelot_str
 
@@ -154,10 +154,13 @@ def location_to_path(location: str) -> str:
     """Turn a rekordbox Location URL into a local file path (no disk access)."""
     if not location:
         return ""
-    parsed = urlparse(location)
-    if parsed.scheme != "file":
+    if not location.lower().startswith("file:"):
         return unquote(location)
-    path = unquote(parsed.path)
+    rest = location[5:]
+    if rest.startswith("//"):
+        slash = rest.find("/", 2)
+        rest = rest[slash:] if slash != -1 else ""
+    path = unquote(rest)
     if re.match(r"^/[A-Za-z]:/", path):
         path = path[1:]
     return path
