@@ -55,6 +55,7 @@ def suggest_set(lib: Library, phases: list[dict], max_bpm_step: float = 4.0) -> 
         cands = [t for t in _candidates(lib, ph) if t.track_id not in used
                  and song_key(t.artist, t.name) not in used_songs]
         lo = ph.get("bpm_min")
+        hi = ph.get("bpm_max")
         picked = []
         elapsed = 0
         cur = prev
@@ -76,8 +77,14 @@ def suggest_set(lib: Library, phases: list[dict], max_bpm_step: float = 4.0) -> 
                 ok = [t for t in cands if abs(t.bpm - cur.bpm) <= max_bpm_step
                       and (camelot(t.key) is None or ck is None or key_relation(ck, camelot(t.key)))]
                 if ok:
-                    choice = min(ok, key=lambda t: (-key_score(ck, camelot(t.key)),
-                                                    abs(t.bpm - cur.bpm), _tid(t)))
+                    if lo is not None and hi is not None and hi > lo:
+                        # climb: aim for a BPM that rises from bpm_min to bpm_max over the phase
+                        goal = lo + (hi - lo) * min(elapsed / target, 1.0)
+                        choice = min(ok, key=lambda t: (round(abs(t.bpm - goal), 1),
+                                                        -key_score(ck, camelot(t.key)), _tid(t)))
+                    else:
+                        choice = min(ok, key=lambda t: (-key_score(ck, camelot(t.key)),
+                                                        abs(t.bpm - cur.bpm), _tid(t)))
                     reason = _describe(cur, choice)
                 else:
                     choice = min(cands, key=lambda t: (abs(t.bpm - cur.bpm), _tid(t)))
