@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rekordbox XML connector demo</title>
+<meta name="claude:search" content="A demo page for DJs of a free connector that lets Claude read a rekordbox XML export, find tracks that mix together, check library health and build sets in phases. It shows a chat-style walkthrough on a made-up sample library in a dark DJ booth style, with install steps. Also called a rekordbox MCP server or AI DJ assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0d10;--panel:#16181d;--line:#272a31;--ink:#eef0f3;--dim:#a3a8b3;--orange:#ff7a1a;--blue:#2fa4ff;--red:#ff3b4f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin-bottom:14px}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{color:var(--dim);font-size:18px;max-width:34em;margin:16px 0 22px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin:0 6px 6px 0;color:var(--dim);font-size:14px}
+.deck{background:linear-gradient(#1b1e24,#111317);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 30px 60px #0008}
+.wave{height:64px;border-radius:8px;background:#07080a;margin-bottom:14px;overflow:hidden}
+.wave svg{width:100%;height:100%;display:block}
+.chat{display:grid;gap:10px}
+.msg{border-radius:12px;padding:12px 14px;font-size:15px}
+.me{background:#23262e;justify-self:end;max-width:85%}
+.ai{background:#101216;border:1px solid var(--line)}
+.ai b{color:var(--orange)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tabs button{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--orange);border-color:var(--orange);color:#111}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--dim);font-weight:600}
+.cut td{border-top:2px solid var(--red)}
+.k{display:inline-block;min-width:3em;text-align:center;border-radius:6px;padding:1px 6px;font-weight:600;background:#222;color:var(--ink)}
+.prompt{background:#23262e;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-weight:600}
+.note{color:var(--dim);font-size:14px;margin-top:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:20px;margin-bottom:8px}
+.big{font:800 40px Archivo,sans-serif;color:var(--orange)}
+pre{background:#07080a;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:14px;margin:8px 0 0}
+.copy{float:right;font:600 13px Inter;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer}
+footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap hero">
+<div>
+<h1>Ask Claude about your rekordbox library</h1>
+<p class="lede">A free connector that reads your rekordbox XML export, finds tracks that mix, spots library problems and builds sets in phases. It hands back a playlist file you import yourself.</p>
+<span class="pill">Reads your XML export only</span><span class="pill">Never touches rekordbox's database</span><span class="pill">Leaves cues and grids out</span><span class="pill">Runs on your computer</span>
+</div>
+<div class="deck" aria-label="Example conversation">
+<div class="wave"><svg id="wave" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="chat">
+<div class="msg me">Build me a 30 minute set: house warm-up, then a techno peak.</div>
+<div class="msg ai">Here's a <b>6 track</b> set from your library: 124 to 130 BPM to warm up, then a hard cut into 140. Every transition comes with a reason, like <b>same key 6B, +0 BPM</b>. Want it as a playlist?</div>
+<div class="msg me">Yes, call it Friday warm-up.</div>
+<div class="msg ai">Written: <b>Friday_warm_up.xml</b>, 6 tracks, no cues or beat grids. Import steps below.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="background:#111317"><div class="wrap">
+<h2>See every tool on a sample library</h2>
+<p class="note" style="margin:0 0 16px">These are the connector's real outputs on a made-up 50-track test library. The artists and tracks don't exist.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="panel"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Why it's safe to point at your library</h2>
+<div class="grid3">
+<div class="card"><h3>Read only, from an export</h3><p>It reads the XML file you export from rekordbox (File &gt; Export Collection in xml format). It never opens rekordbox's database and never edits your export.</p></div>
+<div class="card"><h3>New files only</h3><p>Playlists are written as new XML files in one folder you choose. It refuses USB drives and never overwrites a file.</p></div>
+<div class="card"><h3>No cues, no grids</h3><p>Written files leave hot cues and beat grids out. We haven't yet confirmed how rekordbox treats existing cues on import, so back up first and test one small playlist.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="background:#111317"><div class="wrap">
+<h2>Install</h2>
+<p>You need Python 3.11 or later. The code is at <a href="https://github.com/trinitystenhouse/rekordbox-connector">github.com/trinitystenhouse/rekordbox-connector</a>.</p>
+<div class="card" style="margin-top:14px"><button class="copy" data-c="c1">Copy</button><h3>1. Get it</h3>
+<pre id="c1">git clone https://github.com/trinitystenhouse/rekordbox-connector.git
+cd rekordbox-connector
+python3 -m venv .venv
+.venv/bin/pip install -e .</pre></div>
+<div class="card" style="margin-top:14px"><button class="copy" data-c="c2">Copy</button><h3>2. Add it to Claude Code</h3>
+<pre id="c2">claude mcp add rekordbox-xml \
+  --env REKORDBOX_XML_MCP_OUTPUT_DIR=$HOME/rekordbox-xml-out \
+  -- $PWD/.venv/bin/rekordbox-xml-mcp</pre>
+<p class="note">For Claude Desktop, add the same command and setting under "mcpServers" in Settings &gt; Developer &gt; Edit Config, then restart.</p></div>
+<div class="card" style="margin-top:14px"><h3>3. Import a playlist into rekordbox</h3>
+<ol id="steps"></ol></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Independent open-source project under the MIT licence. Not affiliated with, endorsed by or supported by AlphaTheta or Pioneer DJ. rekordbox is their trademark.</div></footer>
+
+<script>
+{
+const D={
+search:{p:'Find tracks between 140 and 150 BPM.',rows:[["Signal Harbour","Ada Fenwick","Disco",140,"6B"],["Velvet Paper","Kettle Moss","Techno",141,"9B"],["Drift Orbit","Ada Fenwick","Disco",140,"6B"]],h:["Track","Artist","Genre","BPM","Key"],n:'Showing 3 of 4 matches. Keys are shown in Camelot, converted from rekordbox\'s key field.'},
+compat:{p:'What mixes out of Signal Harbour?',rows:[["Drift Orbit","Ada Fenwick",140,"6B","Same key","+0.0"]],h:["Track","Artist","BPM","Key","Relation","BPM change"],n:'It checks the same key, one step either way and the relative major or minor, within 4 BPM by default.'},
+health:{p:'Is anything wrong with my library?',cards:[["2","duplicate groups","Same artist and title, then checked on size and length"],["1","track missing BPM","Needs analysing in rekordbox"],["1","track missing a key","Needs analysing in rekordbox"],["50","files not found","Expected here: the sample library's paths are made up"]],n:'On a real export it also flags low-bitrate files.'},
+set:{p:'Build a set: 15 minute warm-up at 124 to 134 BPM, then a 15 minute peak at 140 to 150.',rows:[["Warm-up","Orbit Hollow","Ada Fenwick",124,"10B","Phase start"],["","Tidal Signal","Nova Quill",126,"?","Key unknown, +2 BPM"],["","Ember Copper","Orrin Vale",130,"8A","Key unknown, +4 BPM"],["Peak","Signal Harbour","Ada Fenwick",140,"6B","Hard cut: new phase"],["","Drift Orbit","Ada Fenwick",140,"6B","Same key, +0 BPM"],["","Velvet Paper","Kettle Moss",141,"9B","Hard cut: no compatible track left"]],h:["Phase","Track","Artist","BPM","Key","Why"],cut:[3,5],n:'BPM climbs through each phase, each song is used once, and a red line marks a hard cut. The same input always gives the same set.'},
+write:{p:'Save that as a playlist called Friday warm-up.',cards:[["6","tracks in the playlist","Plus the matching collection entries"],["0","cues or beat grids","Left out on purpose"],["1","new file","Friday_warm_up.xml, in your chosen folder"]],n:'Your original export is never changed.'}
+};
+const names={search:'Search',compat:'What mixes next',health:'Health check',set:'Build a set',write:'Write a playlist'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+tabs.innerHTML=Object.keys(D).map(k=>`<button role="tab" id="t-${k}" data-k="${k}" aria-selected="false">${names[k]}</button>`).join('');
+function show(k){
+ const d=D[k];
+ for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.k===k);
+ let body='';
+ if(d.rows)body=`<div class="scroll"><table><thead><tr>${d.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${d.rows.map((r,i)=>`<tr class="${d.cut&&d.cut.includes(i)?'cut':''}">${r.map((c,j)=>`<td>${d.h[j]==='Key'?`<span class="k">${esc(c)}</span>`:esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ else body=`<div class="grid3">${d.cards.map(c=>`<div class="card"><div class="big">${c[0]}</div><h3>${esc(c[1])}</h3><p class="note" style="margin:0">${esc(c[2])}</p></div>`).join('')}</div>`;
+ panel.innerHTML=`<div class="prompt">${esc(d.p)}</div>${body}<p class="note">${esc(d.n)}</p>`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=[...tabs.children],i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();show(n.dataset.k)});
+show('set');
+document.getElementById('steps').innerHTML=["Back up your rekordbox library first (File > Library > Backup Library).","One time: Preferences > View > Layout, tick rekordbox xml.","One time: Preferences > Advanced > Database > rekordbox xml > Imported Library, choose the file Claude wrote.","Open the rekordbox xml node in the browser tree, and reload it if it was already open.","Right-click the playlist and choose Import Playlist."].map(s=>`<li>${esc(s)}</li>`).join('');
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}});
+const w=document.getElementById('wave');let s='';for(let i=0;i<150;i++){const h=8+Math.abs(Math.sin(i*0.37)*Math.cos(i*0.11))*44+(i%16<2?8:0);s+=`<rect x="${i*4}" y="${32-h/2}" width="3" height="${h}" fill="${i<60?'#2fa4ff':'#ff7a1a'}"/>`}w.innerHTML=s;
+}
+</script>
+</body>
+</html>
