@@ -17,7 +17,7 @@ Tools:
 | `list_playlists`, `get_playlist` | read only | The folder tree, and one playlist's tracks in order. |
 | `compatible_tracks` | read only | Same key, Camelot neighbour (plus or minus 1) or relative, within a BPM tolerance. |
 | `health_check` | read only | Missing files (a path check, audio is never opened), duplicates, missing BPM or key, low bitrate. |
-| `suggest_set` | read only | A deterministic greedy set from phases, with a reason for each transition and hard cuts marked. |
+| `suggest_set` | read only | A deterministic greedy set from phases. BPM climbs through each phase that has both bounds, each song is used once (copies such as "-1" count as the same song), every transition has a reason, and hard cuts between phases are marked. |
 | `write_playlist_xml` | writes a new file | Writes a new import XML with a playlist and the tracks it uses. Never overwrites. |
 
 ## Hard limits
