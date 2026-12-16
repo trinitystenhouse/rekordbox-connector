@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<DJ_PLAYLISTS Version="1.0.0">
+  <PRODUCT Name="rekordbox" Version="6.0.0" Company="AlphaTheta" />
+  <COLLECTION Entries="50">
+    <TRACK TrackID="1" Name="Static Velvet" Artist="Kettle Moss" Album="Synthetic Album 1" Genre="Techno" Kind="MP3 File" Size="7001000" TotalTime="330" Year="2011" AverageBpm="125.00" BitRate="320" SampleRate="44100" Rating="51" Location="file://localhost/synthetic/music/Kettle_Moss/01_Static_Velvet.mp3" Tonality="Em" />
+    <TRACK TrackID="2" Name="Harbour Drift" Artist="Ada Fenwick" Album="Synthetic Album 2" Genre="Disco" Kind="MP3 File" Size="7002000" TotalTime="360" Year="2012" AverageBpm="132.00" BitRate="320" SampleRate="44100" Rating="102" Location="file://localhost/synthetic/music/Ada_Fenwick/02_Harbour_Drift.mp3" Tonality="Bm" />
+    <TRACK TrackID="3" Name="Velvet Paper" Artist="Orrin Vale" Album="Synthetic Album 3" Genre="Breaks" Kind="MP3 File" Size="7003000" TotalTime="390" Year="2013" AverageBpm="139.00" BitRate="320" SampleRate="44100" Rating="153" Location="file://localhost/synthetic/music/Orrin_Vale/03_Velvet_Paper.mp3" Tonality="F#m">
+      <TEMPO Inizio="0.025" Bpm="139.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="4" Name="Orbit Hollow" Artist="Pale Harbour" Album="Synthetic Album 4" Genre="House" Kind="MP3 File" Size="7004000" TotalTime="420" Year="2014" AverageBpm="122.00" BitRate="320" SampleRate="44100" Rating="204" Location="file://localhost/synthetic/music/Pale_Harbour/04_Orbit_Hollow.mp3" Tonality="C" />
+    <TRACK TrackID="5" Name="Copper Static" Artist="Juno Thorne" Album="Synthetic Album 5" Genre="Techno" Kind="WAV File" Size="7005000" TotalTime="450" Year="2015" AverageBpm="129.00" BitRate="0" SampleRate="44100" Rating="255" Location="file://localhost/synthetic/music/Juno_Thorne/05_Copper_Static.wav" Tonality="G" />
+    <TRACK TrackID="6" Name="Drift Orbit" Artist="Mica Lowe" Album="Synthetic Album 0" Genre="Disco" Kind="MP3 File" Size="7006000" TotalTime="480" Year="2016" AverageBpm="136.00" BitRate="320" SampleRate="44100" Rating="0" Location="file://localhost/synthetic/music/Mica_Lowe/06_Drift_Orbit.mp3" Tonality="D">
+      <TEMPO Inizio="0.025" Bpm="136.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="7" Name="Mirror Mirror" Artist="Sable Reed" Album="Synthetic Album 1" Genre="Breaks" Kind="MP3 File" Size="7007000" TotalTime="300" Year="2017" AverageBpm="0.00" BitRate="320" SampleRate="44100" Rating="51" Location="file://localhost/synthetic/music/Sable_Reed/07_Mirror_Mirror.mp3" Tonality="Dm" />
+    <TRACK TrackID="8" Name="Tidal Signal" Artist="Nova Quill" Album="Synthetic Album 2" Genre="House" Kind="MP3 File" Size="7008000" TotalTime="330" Year="2018" AverageBpm="126.00" BitRate="320" SampleRate="44100" Rating="102" Location="file://localhost/synthetic/music/Nova_Quill/08_Tidal_Signal.mp3" Tonality="" />
+    <TRACK TrackID="9" Name="Paper Glass" Artist="Kettle Moss" Album="Synthetic Album 3" Genre="Techno" Kind="MP3 File" Size="7009000" TotalTime="360" Year="2019" AverageBpm="133.00" BitRate="128" SampleRate="44100" Rating="153" Location="file://localhost/synthetic/music/Kettle_Moss/09_Paper_Glass.mp3" Tonality="Fm">
+      <TEMPO Inizio="0.025" Bpm="133.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="10" Name="Signal Harbour" Artist="Ada Fenwick" Album="Synthetic Album 4" Genre="Disco" Kind="WAV File" Size="7010000" TotalTime="390" Year="2020" AverageBpm="140.00" BitRate="128" SampleRate="44100" Rating="204" Location="file://localhost/synthetic/music/Ada_Fenwick/10_Signal_Harbour.wav" Tonality="Bb" />
+    <TRACK TrackID="11" Name="Ember Copper" Artist="Orrin Vale" Album="Synthetic Album 5" Genre="Breaks" Kind="MP3 File" Size="7011000" TotalTime="420" Year="2021" AverageBpm="123.00" BitRate="320" SampleRate="44100" Rating="255" Location="file://localhost/synthetic/music/Orrin_Vale/11_Ember_Copper.mp3" Tonality="F" />
+    <TRACK TrackID="12" Name="Ember Copper" Artist="Orrin Vale" Album="Synthetic Album 0" Genre="House" Kind="MP3 File" Size="7011000" TotalTime="420" Year="2010" AverageBpm="130.00" BitRate="320" SampleRate="44100" Rating="0" Location="file://localhost/synthetic/music/Pale_Harbour/12_Hollow_Tidal.mp3" Tonality="Am">
+      <TEMPO Inizio="0.025" Bpm="130.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="13" Name="Glass Ember" Artist="Juno Thorne" Album="Synthetic Album 1" Genre="Techno" Kind="MP3 File" Size="7013000" TotalTime="480" Year="2011" AverageBpm="137.00" BitRate="320" SampleRate="44100" Rating="51" Location="file://localhost/synthetic/music/Juno_Thorne/13_Glass_Ember.mp3" Tonality="Em" />
+    <TRACK TrackID="14" Name="Glass Ember" Artist="Juno Thorne" Album="Synthetic Album 2" Genre="Disco" Kind="MP3 File" Size="7014000" TotalTime="300" Year="2012" AverageBpm="120.00" BitRate="320" SampleRate="44100" Rating="102" Location="file://localhost/synthetic/music/Mica_Lowe/14_Lantern_Lantern.mp3" Tonality="Bm" />
+    <TRACK TrackID="15" Name="Static Velvet" Artist="Sable Reed" Album="Synthetic Album 3" Genre="Breaks" Kind="WAV File" Size="7015000" TotalTime="330" Year="2013" AverageBpm="127.00" BitRate="0" SampleRate="44100" Rating="153" Location="file://localhost/synthetic/music/Sable_Reed/15_Static_Velvet.wav" Tonality="F#m">
+      <TEMPO Inizio="0.025" Bpm="127.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="16" Name="Harbour Drift" Artist="Nova Quill" Album="Synthetic Album 4" Genre="House" Kind="MP3 File" Size="7016000" TotalTime="360" Year="2014" AverageBpm="134.00" BitRate="320" SampleRate="44100" Rating="204" Location="file://localhost/synthetic/music/Nova_Quill/16_Harbour_Drift.mp3" Tonality="C" />
+    <TRACK TrackID="17" Name="Velvet Paper" Artist="Kettle Moss" Album="Synthetic Album 5" Genre="Techno" Kind="MP3 File" Size="7017000" TotalTime="390" Year="2015" AverageBpm="141.00" BitRate="320" SampleRate="44100" Rating="255" Location="file://localhost/synthetic/music/Kettle_Moss/17_Velvet_Paper.mp3" Tonality="G" />
+    <TRACK TrackID="18" Name="Orbit Hollow" Artist="Ada Fenwick" Album="Synthetic Album 0" Genre="Disco" Kind="MP3 File" Size="7018000" TotalTime="420" Year="2016" AverageBpm="124.00" BitRate="320" SampleRate="44100" Rating="0" Location="file://localhost/synthetic/music/Ada_Fenwick/18_Orbit_Hollow.mp3" Tonality="D">
+      <TEMPO Inizio="0.025" Bpm="124.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="19" Name="Copper Static" Artist="Orrin Vale" Album="Synthetic Album 1" Genre="Breaks" Kind="MP3 File" Size="7019000" TotalTime="450" Year="2017" AverageBpm="131.00" BitRate="320" SampleRate="44100" Rating="51" Location="file://localhost/synthetic/music/Orrin_Vale/19_Copper_Static.mp3" Tonality="Dm" />
+    <TRACK TrackID="20" Name="Drift Orbit" Artist="Pale Harbour" Album="Synthetic Album 2" Genre="House" Kind="WAV File" Size="7020000" TotalTime="480" Year="2018" AverageBpm="138.00" BitRate="0" SampleRate="44100" Rating="102" Location="file://localhost/synthetic/music/Pale_Harbour/20_Drift_Orbit.wav" Tonality="Cm" />
+    <TRACK TrackID="21" Name="Mirror Mirror" Artist="Juno Thorne" Album="Synthetic Album 3" Genre="Techno" Kind="MP3 File" Size="7021000" TotalTime="300" Year="2019" AverageBpm="121.00" BitRate="320" SampleRate="44100" Rating="153" Location="file://localhost/synthetic/music/Juno_Thorne/21_Mirror_Mirror.mp3" Tonality="Fm">
+      <TEMPO Inizio="0.025" Bpm="121.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="22" Name="Tidal Signal" Artist="Mica Lowe" Album="Synthetic Album 4" Genre="Disco" Kind="MP3 File" Size="7022000" TotalTime="330" Year="2020" AverageBpm="128.00" BitRate="320" SampleRate="44100" Rating="204" Location="file://localhost/synthetic/music/Mica_Lowe/22_Tidal_Signal.mp3" Tonality="Bb" />
+    <TRACK TrackID="23" Name="Paper Glass" Artist="Sable Reed" Album="Synthetic Album 5" Genre="Breaks" Kind="MP3 File" Size="7023000" TotalTime="360" Year="2021" AverageBpm="135.00" BitRate="320" SampleRate="44100" Rating="255" Location="file://localhost/synthetic/music/Sable_Reed/23_Paper_Glass.mp3" Tonality="F" />
+    <TRACK TrackID="24" Name="Signal Harbour" Artist="Nova Quill" Album="Synthetic Album 0" Genre="House" Kind="MP3 File" Size="7024000" TotalTime="390" Year="2010" AverageBpm="118.00" BitRate="320" SampleRate="44100" Rating="0" Location="file://localhost/synthetic/music/Nova_Quill/24_Signal_Harbour.mp3" Tonality="Am">
+      <TEMPO Inizio="0.025" Bpm="118.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="25" Name="Ember Copper" Artist="Kettle Moss" Album="Synthetic Album 1" Genre="Techno" Kind="WAV File" Size="7025000" TotalTime="420" Year="2011" AverageBpm="125.00" BitRate="0" SampleRate="44100" Rating="51" Location="file://localhost/synthetic/music/Kettle_Moss/25_Ember_Copper.wav" Tonality="Em" />
+    <TRACK TrackID="26" Name="Hollow Tidal" Artist="Ada Fenwick" Album="Synthetic Album 2" Genre="Disco" Kind="MP3 File" Size="7026000" TotalTime="450" Year="2012" AverageBpm="132.00" BitRate="320" SampleRate="44100" Rating="102" Location="file://localhost/synthetic/music/Ada_Fenwick/26_Hollow_Tidal.mp3" Tonality="Bm" />
+    <TRACK TrackID="27" Name="Glass Ember" Artist="Orrin Vale" Album="Synthetic Album 3" Genre="Breaks" Kind="MP3 File" Size="7027000" TotalTime="480" Year="2013" AverageBpm="139.00" BitRate="320" SampleRate="44100" Rating="153" Location="file://localhost/synthetic/music/Orrin_Vale/27_Glass_Ember.mp3" Tonality="F#m">
+      <TEMPO Inizio="0.025" Bpm="139.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="28" Name="Lantern Lantern" Artist="Pale Harbour" Album="Synthetic Album 4" Genre="House" Kind="MP3 File" Size="7028000" TotalTime="300" Year="2014" AverageBpm="122.00" BitRate="320" SampleRate="44100" Rating="204" Location="file://localhost/synthetic/music/Pale_Harbour/28_Lantern_Lantern.mp3" Tonality="C" />
+    <TRACK TrackID="29" Name="Static Velvet" Artist="Juno Thorne" Album="Synthetic Album 5" Genre="Techno" Kind="MP3 File" Size="7029000" TotalTime="330" Year="2015" AverageBpm="129.00" BitRate="320" SampleRate="44100" Rating="255" Location="file://localhost/synthetic/music/Juno_Thorne/29_Static_Velvet.mp3" Tonality="G" />
+    <TRACK TrackID="30" Name="Harbour Drift" Artist="Mica Lowe" Album="Synthetic Album 0" Genre="Disco" Kind="WAV File" Size="7030000" TotalTime="360" Year="2016" AverageBpm="136.00" BitRate="0" SampleRate="44100" Rating="0" Location="file://localhost/synthetic/music/Mica_Lowe/30_Harbour_Drift.wav" Tonality="D">
+      <TEMPO Inizio="0.025" Bpm="136.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="31" Name="Velvet Paper" Artist="Sable Reed" Album="Synthetic Album 1" Genre="Breaks" Kind="MP3 File" Size="7031000" TotalTime="390" Year="2017" AverageBpm="119.00" BitRate="320" SampleRate="44100" Rating="51" Location="file://localhost/synthetic/music/Sable_Reed/31_Velvet_Paper.mp3" Tonality="Dm" />
+    <TRACK TrackID="32" Name="Orbit Hollow" Artist="Nova Quill" Album="Synthetic Album 2" Genre="House" Kind="MP3 File" Size="7032000" TotalTime="420" Year="2018" AverageBpm="126.00" BitRate="320" SampleRate="44100" Rating="102" Location="file://localhost/synthetic/music/Nova_Quill/32_Orbit_Hollow.mp3" Tonality="Cm" />
+    <TRACK TrackID="33" Name="Copper Static" Artist="Kettle Moss" Album="Synthetic Album 3" Genre="Techno" Kind="MP3 File" Size="7033000" TotalTime="450" Year="2019" AverageBpm="133.00" BitRate="320" SampleRate="44100" Rating="153" Location="file://localhost/synthetic/music/Kettle_Moss/33_Copper_Static.mp3" Tonality="Fm">
+      <TEMPO Inizio="0.025" Bpm="133.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="34" Name="Drift Orbit" Artist="Ada Fenwick" Album="Synthetic Album 4" Genre="Disco" Kind="MP3 File" Size="7034000" TotalTime="480" Year="2020" AverageBpm="140.00" BitRate="320" SampleRate="44100" Rating="204" Location="file://localhost/synthetic/music/Ada_Fenwick/34_Drift_Orbit.mp3" Tonality="Bb" />
+    <TRACK TrackID="35" Name="Mirror Mirror" Artist="Orrin Vale" Album="Synthetic Album 5" Genre="Breaks" Kind="WAV File" Size="7035000" TotalTime="300" Year="2021" AverageBpm="123.00" BitRate="0" SampleRate="44100" Rating="255" Location="file://localhost/synthetic/music/Orrin_Vale/35_Mirror_Mirror.wav" Tonality="F" />
+    <TRACK TrackID="36" Name="Tidal Signal" Artist="Pale Harbour" Album="Synthetic Album 0" Genre="House" Kind="MP3 File" Size="7036000" TotalTime="330" Year="2010" AverageBpm="130.00" BitRate="320" SampleRate="44100" Rating="0" Location="file://localhost/synthetic/music/Pale_Harbour/36_Tidal_Signal.mp3" Tonality="Am">
+      <TEMPO Inizio="0.025" Bpm="130.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="37" Name="Paper Glass" Artist="Juno Thorne" Album="Synthetic Album 1" Genre="Techno" Kind="MP3 File" Size="7037000" TotalTime="360" Year="2011" AverageBpm="137.00" BitRate="320" SampleRate="44100" Rating="51" Location="file://localhost/synthetic/music/Juno_Thorne/37_Paper_Glass.mp3" Tonality="Em" />
+    <TRACK TrackID="38" Name="Signal Harbour" Artist="Mica Lowe" Album="Synthetic Album 2" Genre="Disco" Kind="MP3 File" Size="7038000" TotalTime="390" Year="2012" AverageBpm="120.00" BitRate="320" SampleRate="44100" Rating="102" Location="file://localhost/synthetic/music/Mica_Lowe/38_Signal_Harbour.mp3" Tonality="Bm" />
+    <TRACK TrackID="39" Name="Ember Copper" Artist="Sable Reed" Album="Synthetic Album 3" Genre="Breaks" Kind="MP3 File" Size="7039000" TotalTime="420" Year="2013" AverageBpm="127.00" BitRate="320" SampleRate="44100" Rating="153" Location="file://localhost/synthetic/music/Sable_Reed/39_Ember_Copper.mp3" Tonality="F#m">
+      <TEMPO Inizio="0.025" Bpm="127.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="40" Name="Hollow Tidal" Artist="Nova Quill" Album="Synthetic Album 4" Genre="House" Kind="WAV File" Size="7040000" TotalTime="450" Year="2014" AverageBpm="134.00" BitRate="0" SampleRate="44100" Rating="204" Location="file://localhost/synthetic/music/Nova_Quill/40_Hollow_Tidal.wav" Tonality="C" />
+    <TRACK TrackID="41" Name="Glass Ember" Artist="Kettle Moss" Album="Synthetic Album 5" Genre="Techno" Kind="MP3 File" Size="7041000" TotalTime="480" Year="2015" AverageBpm="141.00" BitRate="320" SampleRate="44100" Rating="255" Location="file://localhost/synthetic/music/Kettle_Moss/41_Glass_Ember.mp3" Tonality="G" />
+    <TRACK TrackID="42" Name="Lantern Lantern" Artist="Ada Fenwick" Album="Synthetic Album 0" Genre="Disco" Kind="MP3 File" Size="7042000" TotalTime="300" Year="2016" AverageBpm="124.00" BitRate="320" SampleRate="44100" Rating="0" Location="file://localhost/synthetic/music/Ada_Fenwick/42_Lantern_Lantern.mp3" Tonality="D">
+      <TEMPO Inizio="0.025" Bpm="124.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="43" Name="Static Velvet" Artist="Orrin Vale" Album="Synthetic Album 1" Genre="Breaks" Kind="MP3 File" Size="7043000" TotalTime="330" Year="2017" AverageBpm="131.00" BitRate="320" SampleRate="44100" Rating="51" Location="file://localhost/synthetic/music/Orrin_Vale/43_Static_Velvet.mp3" Tonality="Dm" />
+    <TRACK TrackID="44" Name="Harbour Drift" Artist="Pale Harbour" Album="Synthetic Album 2" Genre="House" Kind="MP3 File" Size="7044000" TotalTime="360" Year="2018" AverageBpm="138.00" BitRate="320" SampleRate="44100" Rating="102" Location="file://localhost/synthetic/music/Pale_Harbour/44_Harbour_Drift.mp3" Tonality="Cm" />
+    <TRACK TrackID="45" Name="Velvet Paper" Artist="Juno Thorne" Album="Synthetic Album 3" Genre="Techno" Kind="WAV File" Size="7045000" TotalTime="390" Year="2019" AverageBpm="121.00" BitRate="0" SampleRate="44100" Rating="153" Location="file://localhost/synthetic/music/Juno_Thorne/45_Velvet_Paper.wav" Tonality="Fm">
+      <TEMPO Inizio="0.025" Bpm="121.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="46" Name="Orbit Hollow" Artist="Mica Lowe" Album="Synthetic Album 4" Genre="Disco" Kind="MP3 File" Size="7046000" TotalTime="420" Year="2020" AverageBpm="128.00" BitRate="320" SampleRate="44100" Rating="204" Location="file://localhost/synthetic/music/Mica_Lowe/46_Orbit_Hollow.mp3" Tonality="Bb" />
+    <TRACK TrackID="47" Name="Copper Static" Artist="Sable Reed" Album="Synthetic Album 5" Genre="Breaks" Kind="MP3 File" Size="7047000" TotalTime="450" Year="2021" AverageBpm="135.00" BitRate="320" SampleRate="44100" Rating="255" Location="file://localhost/synthetic/music/Sable_Reed/47_Copper_Static.mp3" Tonality="F" />
+    <TRACK TrackID="48" Name="Drift Orbit" Artist="Nova Quill" Album="Synthetic Album 0" Genre="House" Kind="MP3 File" Size="7048000" TotalTime="480" Year="2010" AverageBpm="118.00" BitRate="320" SampleRate="44100" Rating="0" Location="file://localhost/synthetic/music/Nova_Quill/48_Drift_Orbit.mp3" Tonality="Am">
+      <TEMPO Inizio="0.025" Bpm="118.00" Metro="4/4" Battito="1" />
+      <POSITION_MARK Name="" Type="0" Start="1.5" Num="0" />
+      <POSITION_MARK Name="Drop" Type="0" Start="62.1" Num="1" />
+    </TRACK>
+    <TRACK TrackID="49" Name="Mirror Mirror" Artist="Kettle Moss" Album="Synthetic Album 1" Genre="Techno" Kind="MP3 File" Size="7049000" TotalTime="300" Year="2011" AverageBpm="125.00" BitRate="320" SampleRate="44100" Rating="51" Location="file://localhost/synthetic/music/Kettle_Moss/49_Mirror_Mirror.mp3" Tonality="Em" />
+    <TRACK TrackID="50" Name="Tidal Signal" Artist="Ada Fenwick" Album="Synthetic Album 2" Genre="Disco" Kind="WAV File" Size="7050000" TotalTime="330" Year="2012" AverageBpm="132.00" BitRate="0" SampleRate="44100" Rating="102" Location="file://localhost/synthetic/music/Ada_Fenwick/50_Tidal_Signal.wav" Tonality="Bm" />
+  </COLLECTION>
+  <PLAYLISTS>
+    <NODE Type="0" Name="ROOT" Count="2">
+      <NODE Type="0" Name="Warm Ups" Count="2">
+        <NODE Name="Early Doors" Type="1" KeyType="0" Entries="8">
+          <TRACK Key="1" />
+          <TRACK Key="2" />
+          <TRACK Key="3" />
+          <TRACK Key="4" />
+          <TRACK Key="5" />
+          <TRACK Key="6" />
+          <TRACK Key="7" />
+          <TRACK Key="8" />
+        </NODE>
+        <NODE Name="Sunday Slow" Type="1" KeyType="0" Entries="6">
+          <TRACK Key="20" />
+          <TRACK Key="21" />
+          <TRACK Key="22" />
+          <TRACK Key="23" />
+          <TRACK Key="24" />
+          <TRACK Key="25" />
+        </NODE>
+      </NODE>
+      <NODE Name="Peak" Type="1" KeyType="0" Entries="10">
+        <TRACK Key="30" />
+        <TRACK Key="31" />
+        <TRACK Key="32" />
+        <TRACK Key="33" />
+        <TRACK Key="34" />
+        <TRACK Key="35" />
+        <TRACK Key="36" />
+        <TRACK Key="37" />
+        <TRACK Key="38" />
+        <TRACK Key="39" />
+      </NODE>
+    </NODE>
+  </PLAYLISTS>
+</DJ_PLAYLISTS>
