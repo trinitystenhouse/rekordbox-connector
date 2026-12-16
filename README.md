@@ -23,7 +23,7 @@ Tools:
 ## Hard limits
 
 - It never opens, decrypts or writes rekordbox's encrypted database, its internal playlist files, analysis files or anything in the application support folder. No database library is a dependency. A test fails the build if the source mentions any of them.
-- It reads only the XML file you point it at, and never modifies it.
+- It reads only the XML file you point it at, and never modifies it. It refuses files under a Pioneer folder and files named like rekordbox's internal playlist files, and it refuses XML that declares a DOCTYPE or entities.
 - It writes only new XML files, into an output folder you configure. Files are created exclusively, so nothing is overwritten. It never touches audio files and refuses to write under `/Volumes` (removable drives).
 - Generated import XML contains the playlist plus the `COLLECTION` entries it references, with **no `POSITION_MARK` and no `TEMPO` elements**, so an import carries no cues or beat grids.
 - No network access and no telemetry. Everything stays on your machine.
