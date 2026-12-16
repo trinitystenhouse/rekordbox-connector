@@ -2,10 +2,20 @@
 
 from __future__ import annotations
 
+import re
+
 from .keys import camelot, key_relation, key_score
-from .library import Library, Track
+from .library import Library, Track, normalise
 
 DEFAULT_SECONDS = 300
+
+
+_COPY_SUFFIX = re.compile(r"(\s*-\s*\d+|\s*\(\d+\))\s*$")
+
+
+def song_key(artist: str, title: str) -> tuple[str, str]:
+    """Identify a song across duplicate copies: a trailing -1, -2 or (1) is ignored."""
+    return normalise(artist), normalise(_COPY_SUFFIX.sub("", title or ""))
 
 
 def _tid(t: Track) -> tuple[int, str]:
@@ -34,6 +44,7 @@ def suggest_set(lib: Library, phases: list[dict], max_bpm_step: float = 4.0) -> 
     if not phases:
         raise ValueError("At least one phase is required.")
     used: set[str] = set()
+    used_songs: set[tuple[str, str]] = set()
     out_phases = []
     prev: Track | None = None
     for ph in phases:
@@ -41,7 +52,8 @@ def suggest_set(lib: Library, phases: list[dict], max_bpm_step: float = 4.0) -> 
         target = float(ph.get("minutes", 0)) * 60
         if target <= 0:
             raise ValueError(f"Phase {name!r} needs minutes > 0.")
-        cands = [t for t in _candidates(lib, ph) if t.track_id not in used]
+        cands = [t for t in _candidates(lib, ph) if t.track_id not in used
+                 and song_key(t.artist, t.name) not in used_songs]
         lo = ph.get("bpm_min")
         picked = []
         elapsed = 0
@@ -71,7 +83,10 @@ def suggest_set(lib: Library, phases: list[dict], max_bpm_step: float = 4.0) -> 
                     choice = min(cands, key=lambda t: (abs(t.bpm - cur.bpm), _tid(t)))
                     reason = f"hard cut: no track within {max_bpm_step} BPM and a compatible key"
             used.add(choice.track_id)
-            cands = [t for t in cands if t.track_id != choice.track_id]
+            chosen_song = song_key(choice.artist, choice.name)
+            used_songs.add(chosen_song)
+            cands = [t for t in cands if t.track_id != choice.track_id
+                     and song_key(t.artist, t.name) != chosen_song]
             secs = choice.seconds or DEFAULT_SECONDS
             elapsed += secs
             picked.append({**choice.to_dict(), "reason": reason,
