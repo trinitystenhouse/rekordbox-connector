@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
+from . import __version__
 from .library import Library
 
 ENV_OUTPUT_DIR = "REKORDBOX_XML_MCP_OUTPUT_DIR"
@@ -83,7 +84,7 @@ def write_playlist_xml(lib: Library, name: str, track_ids: list[str],
     out_dir.mkdir(parents=True, exist_ok=True)
 
     root = ET.Element("DJ_PLAYLISTS", Version="1.0.0")
-    ET.SubElement(root, "PRODUCT", Name="rekordbox", Version="6.0.0", Company="AlphaTheta")
+    ET.SubElement(root, "PRODUCT", Name="rekordbox-xml-mcp", Version=__version__, Company="")
     coll = ET.SubElement(root, "COLLECTION")
     used: list[str] = []
     for tid in ids:

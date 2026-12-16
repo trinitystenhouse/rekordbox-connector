@@ -28,6 +28,10 @@ Tools:
 - Generated import XML contains the playlist plus the `COLLECTION` entries it references, with **no `POSITION_MARK` and no `TEMPO` elements**, so an import carries no cues or beat grids.
 - No network access and no telemetry. Everything stays on your machine.
 
+### Unverified: PRODUCT element
+
+Generated files carry `<PRODUCT Name="rekordbox-xml-mcp" ...>` with an empty Company, because the file was not written by rekordbox. The documented format treats PRODUCT as information about the writing application, but whether rekordbox import ignores it is **unverified**. If an import is refused, report it as an issue.
+
 ### Unverified: cues on import
 
 Whether rekordbox leaves your existing cues and beat grids alone when it imports a track that has none in the XML is **unverified**. The design avoids sending any, but please **test on a backup of your library first** (File > Library > Backup Library) and check a track you have cued.
