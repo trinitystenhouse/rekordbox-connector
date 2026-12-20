@@ -45,3 +45,40 @@ def test_bad_input(lib):
         suggest_set(lib, [{"name": "x", "minutes": 0}])
     with pytest.raises(KeyError):
         suggest_set(lib, [{"name": "x", "playlist": "Nope", "minutes": 5}])
+
+
+def _rows(n, bpm=124.0, key="8A"):
+    return [(f"Artist{i}", f"Song{i}", bpm, key) for i in range(n)]
+
+
+def test_full_phase_has_no_stop_reason(tmp_path):
+    from tests.synth import make_lib
+    r = suggest_set(make_lib(tmp_path, _rows(10)), [{"name": "a", "minutes": 8}])
+    ph = r["phases"][0]
+    assert ph["short"] is False and ph["stopped_because"] is None
+    assert ph["shortfall_minutes"] == 0
+
+
+def test_short_phase_says_why_when_pool_runs_out(tmp_path):
+    from tests.synth import make_lib
+    r = suggest_set(make_lib(tmp_path, _rows(3)), [{"name": "a", "minutes": 30}])
+    ph = r["phases"][0]
+    assert ph["short"] and ph["target_minutes"] == 30 and ph["actual_minutes"] == 12
+    assert ph["shortfall_minutes"] == 18
+    assert "Ran out" in ph["stopped_because"] and "3 matching" in ph["stopped_because"]
+
+
+def test_short_phase_says_why_when_nothing_matches(tmp_path):
+    from tests.synth import make_lib
+    r = suggest_set(make_lib(tmp_path, _rows(3)),
+                    [{"name": "a", "minutes": 10, "bpm_min": 170, "bpm_max": 180}])
+    ph = r["phases"][0]
+    assert ph["tracks"] == [] and "no track" in ph["stopped_because"].lower()
+
+
+def test_short_phase_says_why_when_earlier_phase_used_everything(tmp_path):
+    from tests.synth import make_lib
+    r = suggest_set(make_lib(tmp_path, _rows(3)),
+                    [{"name": "a", "minutes": 12}, {"name": "b", "minutes": 8}])
+    assert r["phases"][1]["tracks"] == []
+    assert "already used" in r["phases"][1]["stopped_because"]

@@ -52,7 +52,8 @@ def suggest_set(lib: Library, phases: list[dict], max_bpm_step: float = 4.0) -> 
         target = float(ph.get("minutes", 0)) * 60
         if target <= 0:
             raise ValueError(f"Phase {name!r} needs minutes > 0.")
-        cands = [t for t in _candidates(lib, ph) if t.track_id not in used
+        matching = _candidates(lib, ph)
+        cands = [t for t in matching if t.track_id not in used
                  and song_key(t.artist, t.name) not in used_songs]
         lo = ph.get("bpm_min")
         hi = ph.get("bpm_max")
@@ -104,8 +105,22 @@ def suggest_set(lib: Library, phases: list[dict], max_bpm_step: float = 4.0) -> 
             "name": name, "target_minutes": target / 60,
             "actual_minutes": round(elapsed / 60, 1), "tracks": picked,
             "short": elapsed < target,
+            "shortfall_minutes": round(max(target - elapsed, 0) / 60, 1),
+            "stopped_because": _why_short(elapsed < target, len(matching), len(picked)),
         })
     return {"max_bpm_step": max_bpm_step, "phases": out_phases}
+
+
+def _why_short(short: bool, matching: int, picked: int) -> str | None:
+    if not short:
+        return None
+    if matching == 0:
+        return "No track in the library matches this phase's filters (BPM, genre, playlist)."
+    if picked == 0:
+        return (f"All {matching} matching tracks were already used in earlier phases "
+                "or are copies of songs already played.")
+    return (f"Ran out of tracks: {matching} matching, {picked} usable after skipping "
+            "tracks and songs already used, and all were played.")
 
 
 def _describe(a: Track, b: Track) -> str:
