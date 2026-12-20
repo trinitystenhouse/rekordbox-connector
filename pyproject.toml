@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,8 +8,27 @@ version = "0.1.0"
 description = "A local MCP server that works with rekordbox XML exports only. Not affiliated with AlphaTheta or Pioneer DJ."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "rekordbox-xml-mcp contributors" }]
+keywords = ["mcp", "model-context-protocol", "rekordbox", "dj", "xml", "claude"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Sound/Audio",
+]
 dependencies = ["mcp>=1.2,<2"]
+
+[project.urls]
+Homepage = "https://github.com/trinitystenhouse/rekordbox-connector"
+Repository = "https://github.com/trinitystenhouse/rekordbox-connector"
+Issues = "https://github.com/trinitystenhouse/rekordbox-connector/issues"
 
 [project.optional-dependencies]
 test = ["pytest"]
