@@ -66,3 +66,27 @@ def test_special_characters_escape(lib, tmp_path):
     r = write_playlist_xml(lib, 'A & "B" <c>', ["1"], output_dir=str(tmp_path))
     back = load_xml(r["path"])
     assert back.playlists()[0][0] == 'A & "B" <c>'
+
+
+def test_output_dir_argument_alone_is_not_enough(lib, tmp_path, monkeypatch):
+    monkeypatch.delenv(ENV_OUTPUT_DIR, raising=False)
+    with pytest.raises(WriteRefused) as exc:
+        write_playlist_xml(lib, "x", ["1"], output_dir=str(tmp_path))
+    msg = str(exc.value)
+    assert ENV_OUTPUT_DIR in msg and "mcp" in msg.lower()
+    assert not list(tmp_path.glob("*.xml"))
+
+
+def test_blank_env_counts_as_unset(lib, tmp_path, monkeypatch):
+    monkeypatch.setenv(ENV_OUTPUT_DIR, "  ")
+    with pytest.raises(WriteRefused):
+        write_playlist_xml(lib, "x", ["1"], output_dir=str(tmp_path))
+
+
+def test_volumes_and_pioneer_still_refused_with_env_set(lib, tmp_path, monkeypatch):
+    monkeypatch.setenv(ENV_OUTPUT_DIR, "/Volumes/Stick/out")
+    with pytest.raises(WriteRefused, match="removable"):
+        write_playlist_xml(lib, "x", ["1"])
+    monkeypatch.setenv(ENV_OUTPUT_DIR, str(tmp_path / "Pioneer"))
+    with pytest.raises(WriteRefused, match="Pioneer"):
+        write_playlist_xml(lib, "x", ["1"])

@@ -39,20 +39,24 @@ class WriteRefused(ValueError):
 
 
 def resolve_output_dir(output_dir: str | None) -> Path:
-    configured = os.environ.get(ENV_OUTPUT_DIR)
-    if not output_dir and not configured:
+    """The output folder is mandatory: ENV_OUTPUT_DIR must be set, and output_dir
+    (if given) must lie inside it."""
+    configured = (os.environ.get(ENV_OUTPUT_DIR) or "").strip()
+    if not configured:
         raise WriteRefused(
-            f"No output folder. Pass output_dir or set {ENV_OUTPUT_DIR} when starting the server.")
-    target = Path(output_dir or configured).expanduser().resolve()
-    if configured:
-        base = Path(configured).expanduser().resolve()
-        if target != base and base not in target.parents:
-            raise WriteRefused(f"output_dir must be inside the configured folder {base}.")
-    parts = [p.lower() for p in target.parts]
-    if len(parts) > 1 and parts[1] == "volumes":
-        raise WriteRefused("Writing to removable drives (/Volumes) is refused.")
-    if "pioneer" in parts:
-        raise WriteRefused("Writing into a Pioneer or rekordbox application folder is refused.")
+            f"No output folder is configured, so nothing was written. Set {ENV_OUTPUT_DIR} to a "
+            "folder of your choice in the MCP server's environment (the 'env' block of its config) "
+            "and restart the server. Passing output_dir alone is not enough.")
+    base = Path(configured).expanduser().resolve()
+    target = Path(output_dir).expanduser().resolve() if output_dir else base
+    for p in (base, target):
+        parts = [x.lower() for x in p.parts]
+        if len(parts) > 1 and parts[1] == "volumes":
+            raise WriteRefused("Writing to removable drives (/Volumes) is refused.")
+        if "pioneer" in parts:
+            raise WriteRefused("Writing into a Pioneer or rekordbox application folder is refused.")
+    if target != base and base not in target.parents:
+        raise WriteRefused(f"output_dir must be inside the configured folder {base}.")
     return target
 
 

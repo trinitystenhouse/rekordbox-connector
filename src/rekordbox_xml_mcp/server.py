@@ -97,7 +97,7 @@ def write_playlist_xml(name: str, track_ids: list[str], folder: str | None = Non
                        output_dir: str | None = None) -> dict[str, Any]:
     """Write a NEW import XML (playlist plus its tracks, no cues or beat grids). Never overwrites.
 
-    output_dir defaults to the folder in REKORDBOX_XML_MCP_OUTPUT_DIR.
+    Refuses unless REKORDBOX_XML_MCP_OUTPUT_DIR is set; output_dir, if given, must be inside it.
     Returns the new file path and the steps to import it into rekordbox.
     """
     return writer.write_playlist_xml(_lib(), name, track_ids, folder, output_dir)
