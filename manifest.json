@@ -1,0 +1,50 @@
+{
+  "manifest_version": "0.4",
+  "name": "rekordbox-xml-mcp",
+  "display_name": "rekordbox XML connector",
+  "version": "0.1.0",
+  "description": "Search, check and plan sets from a rekordbox XML export, and write new playlist XML files. XML only: never touches rekordbox's database. Not affiliated with AlphaTheta or Pioneer DJ.",
+  "long_description": "A local MCP server that works with rekordbox's documented XML format only. It reads the XML export you point it at, never modifies it, and writes only new playlist XML files into the output folder you choose. It never opens rekordbox's encrypted database, and it has no network access or telemetry. Generated import files carry no cues or beat grids. Whether rekordbox leaves existing cues alone on import is unverified: test on a backup of your library first.",
+  "author": { "name": "rekordbox-xml-mcp contributors" },
+  "repository": { "type": "git", "url": "https://github.com/trinitystenhouse/rekordbox-connector.git" },
+  "homepage": "https://github.com/trinitystenhouse/rekordbox-connector",
+  "documentation": "https://github.com/trinitystenhouse/rekordbox-connector#readme",
+  "support": "https://github.com/trinitystenhouse/rekordbox-connector/issues",
+  "license": "MIT",
+  "keywords": ["rekordbox", "dj", "xml", "playlist", "mcp"],
+  "server": {
+    "type": "uv",
+    "entry_point": "src/rekordbox_xml_mcp/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "rekordbox-xml-mcp"],
+      "env": {
+        "REKORDBOX_XML_MCP_OUTPUT_DIR": "${user_config.output_dir}"
+      }
+    }
+  },
+  "user_config": {
+    "output_dir": {
+      "type": "directory",
+      "title": "Output folder for new XML files",
+      "description": "Required for writing. New playlist XML files are written only inside this folder and never overwrite anything. Choose a folder on your computer, not a removable drive and not a rekordbox application folder.",
+      "required": true
+    }
+  },
+  "tools": [
+    { "name": "load_library", "description": "Parse a rekordbox XML export and cache it in memory." },
+    { "name": "library_summary", "description": "Counts, BPM and key fill, genres, formats, ratings, playlists." },
+    { "name": "search_tracks", "description": "Filter by text, artist, genre, BPM range, key and minimum stars." },
+    { "name": "get_track", "description": "Every field of one track, plus its cue count." },
+    { "name": "list_playlists", "description": "The playlist folder tree." },
+    { "name": "get_playlist", "description": "One playlist's tracks in order." },
+    { "name": "compatible_tracks", "description": "Same key, Camelot neighbour or relative, within a BPM tolerance." },
+    { "name": "health_check", "description": "Missing files, duplicates, missing BPM or key, low bitrate." },
+    { "name": "suggest_set", "description": "A deterministic set built from phases, with a reason per transition." },
+    { "name": "write_playlist_xml", "description": "Write a new import XML with a playlist. Never overwrites." }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": { "python": ">=3.11" }
+  }
+}

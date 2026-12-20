@@ -1,0 +1,14 @@
+.venv/
+.git/
+.pytest_cache/
+tests/
+demo/
+scripts/
+dist/
+build/
+output/
+*.egg-info/
+__pycache__/
+--help
+.gitignore
+CHANGELOG.md
