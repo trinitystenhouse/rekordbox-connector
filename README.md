@@ -41,13 +41,13 @@ Whether rekordbox leaves your existing cues and beat grids alone when it imports
 Needs Python 3.11 or later.
 
 ```
-git clone <this repository> rekordbox-xml-mcp
-cd rekordbox-xml-mcp
+git clone https://github.com/trinitystenhouse/rekordbox-connector
+cd rekordbox-connector
 python3 -m venv .venv
 .venv/bin/pip install -e .
 ```
 
-(`uvx --from /path/to/rekordbox-xml-mcp rekordbox-xml-mcp` also works if you use uv.)
+(`uvx --from /path/to/rekordbox-connector rekordbox-xml-mcp` also works if you use uv.)
 
 ### Claude Desktop
 
@@ -57,7 +57,7 @@ Edit the Claude Desktop config file (Settings > Developer > Edit Config) and add
 {
   "mcpServers": {
     "rekordbox-xml": {
-      "command": "/path/to/rekordbox-xml-mcp/.venv/bin/rekordbox-xml-mcp",
+      "command": "/path/to/rekordbox-connector/.venv/bin/rekordbox-xml-mcp",
       "env": { "REKORDBOX_XML_MCP_OUTPUT_DIR": "/path/to/a/folder/for/new/xml/files" }
     }
   }
@@ -71,7 +71,7 @@ Restart Claude Desktop.
 ```
 claude mcp add rekordbox-xml \
   --env REKORDBOX_XML_MCP_OUTPUT_DIR=/path/to/a/folder/for/new/xml/files \
-  -- /path/to/rekordbox-xml-mcp/.venv/bin/rekordbox-xml-mcp
+  -- /path/to/rekordbox-connector/.venv/bin/rekordbox-xml-mcp
 ```
 
 When `REKORDBOX_XML_MCP_OUTPUT_DIR` is set, any `output_dir` the client passes must sit inside it.
