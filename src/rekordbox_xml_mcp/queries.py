@@ -110,8 +110,10 @@ def get_playlist(lib: Library, path: str) -> dict:
             missing.append(tid)
         else:
             items.append({"position": pos, **t.to_dict()})
-    return {"path": path, "type": "playlist", "entries": len(node.track_ids),
-            "tracks": items, "ids_not_in_collection": missing}
+    return {"path": path, "type": "playlist",
+            "entries": len(node.track_ids) + node.unresolved,
+            "tracks": items, "ids_not_in_collection": missing,
+            "locations_not_in_collection": node.unresolved}
 
 
 def compatible(lib: Library, track_id: str, bpm_tolerance: float = 4.0,
