@@ -114,6 +114,7 @@ class Node:
     is_folder: bool
     children: list["Node"] = field(default_factory=list)
     track_ids: list[str] = field(default_factory=list)
+    unresolved: int = 0  # location-keyed entries that matched no collection track
 
 
 @dataclass
@@ -212,14 +213,30 @@ def load_xml(xml_path: str) -> Library:
             tempo_count=len(el.findall("TEMPO")),
         )
 
+    by_location: dict[str, str] = {}
+    for t in tracks.values():
+        loc = t.attrs.get("Location", "")
+        if loc:
+            by_location.setdefault(loc, t.track_id)
+            by_location.setdefault(location_to_path(loc), t.track_id)
+
     def build(el: ET.Element) -> Node:
         is_folder = el.get("Type") == "0"
         node = Node(name=el.get("Name", ""), is_folder=is_folder)
+        by_loc = el.get("KeyType") == "1"
         for child in el:
             if child.tag == "NODE":
                 node.children.append(build(child))
             elif child.tag == "TRACK" and child.get("Key"):
-                node.track_ids.append(child.get("Key", ""))
+                key = child.get("Key", "")
+                if by_loc:
+                    tid = by_location.get(key) or by_location.get(location_to_path(key))
+                    if tid is None:
+                        node.unresolved += 1
+                    else:
+                        node.track_ids.append(tid)
+                else:
+                    node.track_ids.append(key)
         return node
 
     pl = root.find("PLAYLISTS")
