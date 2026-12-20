@@ -76,6 +76,14 @@ claude mcp add rekordbox-xml \
 
 `REKORDBOX_XML_MCP_OUTPUT_DIR` is required for writing. Any `output_dir` the client passes must sit inside it. Reading tools work without it.
 
+### Claude Desktop bundle (.mcpb)
+
+`manifest.json` describes a Claude Desktop bundle that asks for the output folder when you install it (it is passed to the server as `REKORDBOX_XML_MCP_OUTPUT_DIR`). It uses the `uv` server type, so the host needs to be able to run `uv`. This path is **unverified** end to end: the manifest passes the official validator, but no release is published and it has not been installed in Claude Desktop yet. To build it locally, from the repository root (needs Node and fetches the official CLI with npx, nothing is installed globally):
+
+```
+scripts/build_mcpb.sh        # writes dist/rekordbox-xml-mcp.mcpb
+```
+
 ## Using it with rekordbox
 
 **Export.** In rekordbox choose File > Export Collection in xml format and save the file somewhere you can reach. Ask Claude to `load_library` with that path. Re-export whenever your library changes, because the connector reads a snapshot.
