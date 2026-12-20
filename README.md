@@ -14,17 +14,17 @@ Tools:
 | `library_summary` | read only | Track count, BPM and key fill, genres, formats, star ratings, playlist count. |
 | `search_tracks` | read only | Filter by text, artist, genre, BPM range, key (Camelot or musical) and minimum stars. |
 | `get_track` | read only | Every field of one track, plus how many cues it has (counted, never exposed or changed). |
-| `list_playlists`, `get_playlist` | read only | The folder tree, and one playlist's tracks in order. |
+| `list_playlists`, `get_playlist` | read only | The folder tree, and one playlist's tracks in order. Playlists that rekordbox keys by file location (KeyType 1) are read too. Entries whose file is not in the collection are reported by `get_playlist` as `locations_not_in_collection`. |
 | `compatible_tracks` | read only | Same key, Camelot neighbour (plus or minus 1) or relative, within a BPM tolerance. |
 | `health_check` | read only | Missing files (a path check, audio is never opened), duplicates, missing BPM or key, low bitrate. |
-| `suggest_set` | read only | A deterministic greedy set from phases. BPM climbs through each phase that has both bounds, each song is used once (copies such as "-1" count as the same song), every transition has a reason, and hard cuts between phases are marked. |
-| `write_playlist_xml` | writes a new file | Writes a new import XML with a playlist and the tracks it uses. Never overwrites. |
+| `suggest_set` | read only | A deterministic greedy set from phases. BPM climbs through each phase that has both bounds, each song is used once (copies such as "-1" count as the same song), every transition has a reason, and hard cuts between phases are marked. Each phase reports `target_minutes`, `actual_minutes` and `shortfall_minutes`. If a phase ends short, `stopped_because` says why (no matching tracks, all used earlier, or the pool ran out). |
+| `write_playlist_xml` | writes a new file | Writes a new import XML with a playlist and the tracks it uses. Never overwrites. Refuses unless `REKORDBOX_XML_MCP_OUTPUT_DIR` is set. |
 
 ## Hard limits
 
 - It never opens, decrypts or writes rekordbox's encrypted database, its internal playlist files, analysis files or anything in the application support folder. No database library is a dependency. A test fails the build if the source mentions any of them.
 - It reads only the XML file you point it at, and never modifies it. It refuses files under a Pioneer folder and files named like rekordbox's internal playlist files, and it refuses XML that declares a DOCTYPE or entities.
-- It writes only new XML files, into an output folder you configure. Files are created exclusively, so nothing is overwritten. It never touches audio files and refuses to write under `/Volumes` (removable drives).
+- It writes only new XML files, and only if `REKORDBOX_XML_MCP_OUTPUT_DIR` is set in the server's environment (the `env` block of the MCP config). Without it `write_playlist_xml` refuses and tells you how to set it, and there is no default folder. Any `output_dir` the client passes must sit inside that folder. Files are created exclusively, so nothing is overwritten. It never touches audio files and always refuses `/Volumes` (removable drives) and Pioneer or rekordbox application folders.
 - Generated import XML contains the playlist plus the `COLLECTION` entries it references, with **no `POSITION_MARK` and no `TEMPO` elements**, so an import carries no cues or beat grids.
 - No network access and no telemetry. Everything stays on your machine.
 
@@ -47,7 +47,7 @@ python3 -m venv .venv
 .venv/bin/pip install -e .
 ```
 
-(`uvx --from /path/to/rekordbox-connector rekordbox-xml-mcp` also works if you use uv.)
+(`uvx --from /path/to/rekordbox-connector rekordbox-xml-mcp` also works if you use uv. Set `REKORDBOX_XML_MCP_OUTPUT_DIR` in the client's `env` as in the examples below.)
 
 ### Claude Desktop
 
@@ -74,7 +74,7 @@ claude mcp add rekordbox-xml \
   -- /path/to/rekordbox-connector/.venv/bin/rekordbox-xml-mcp
 ```
 
-When `REKORDBOX_XML_MCP_OUTPUT_DIR` is set, any `output_dir` the client passes must sit inside it.
+`REKORDBOX_XML_MCP_OUTPUT_DIR` is required for writing. Any `output_dir` the client passes must sit inside it. Reading tools work without it.
 
 ## Using it with rekordbox
 
