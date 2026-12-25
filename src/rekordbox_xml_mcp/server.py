@@ -5,6 +5,9 @@ Not affiliated with AlphaTheta or Pioneer DJ. Local only: no network access.
 
 from __future__ import annotations
 
+import logging
+import os
+import sys
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
@@ -12,6 +15,8 @@ from mcp.types import ToolAnnotations
 
 from . import health, queries, setbuilder, writer
 from .library import Library, load_xml
+
+log = logging.getLogger("rekordbox_xml_mcp")
 
 mcp = FastMCP("rekordbox-xml-mcp")
 
@@ -34,7 +39,11 @@ def _lib() -> Library:
 @mcp.tool(annotations=READ_ONLY)
 def load_library(xml_path: str) -> dict[str, Any]:
     """Parse a rekordbox XML export (read only) and cache it. Returns counts."""
-    lib = load_xml(xml_path)
+    try:
+        lib = load_xml(xml_path)
+    except Exception as e:
+        log.error("load_library failed for %s: %s", os.path.basename(str(xml_path)), type(e).__name__)
+        raise
     _state["lib"] = lib
     return {"source": lib.source, "tracks": len(lib.tracks), "playlists": len(lib.playlists()),
             "tracks_with_cues": sum(1 for t in lib.tracks.values() if t.cue_count)}
@@ -100,10 +109,25 @@ def write_playlist_xml(name: str, track_ids: list[str], folder: str | None = Non
     Refuses unless REKORDBOX_XML_MCP_OUTPUT_DIR is set; output_dir, if given, must be inside it.
     Returns the new file path and the steps to import it into rekordbox.
     """
-    return writer.write_playlist_xml(_lib(), name, track_ids, folder, output_dir)
+    try:
+        return writer.write_playlist_xml(_lib(), name, track_ids, folder, output_dir)
+    except Exception as e:
+        log.error("write_playlist_xml failed: %s", type(e).__name__)
+        raise
+
+
+def setup_logging() -> None:
+    """Log to stderr only (stdout carries the MCP protocol). WARNING by default, override with REKORDBOX_XML_MCP_LOG_LEVEL."""
+    level = os.environ.get("REKORDBOX_XML_MCP_LOG_LEVEL", "WARNING").upper()
+    handler = logging.StreamHandler(sys.stderr)
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    log.handlers[:] = [handler]
+    log.setLevel(getattr(logging, level, logging.WARNING))
+    log.propagate = False
 
 
 def main() -> None:
+    setup_logging()
     mcp.run(transport="stdio")
 
 
